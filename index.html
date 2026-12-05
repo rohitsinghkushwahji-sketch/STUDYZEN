@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STUDYZEN · Learn Better. Stay Focused. Grow Smarter.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8ff;--fg:#16181f;--mut:#555b6e;--card:#fff;--ln:#dfe3f0;--a:#4b3fe0;--a2:#e9e7ff;--hl:#ffd23f;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1117;--fg:#eceef8;--mut:#a3a9bf;--card:#171a23;--ln:#2a2f40;--a:#8b83ff;--a2:#232245;--on:#0f1117}}
+:root[data-theme="dark"]{--bg:#0f1117;--fg:#eceef8;--mut:#a3a9bf;--card:#171a23;--ln:#2a2f40;--a:#8b83ff;--a2:#232245;--on:#0f1117}
+html{scroll-padding-top:5rem;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.05rem/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+.w{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;gap:1rem;padding:.7rem 1.25rem;max-width:68rem;margin:0 auto}
+.logo{font:800 1.25rem "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:.02em}
+.logo i{font-style:normal;background:var(--hl);color:#16181f;padding:0 .3rem;border-radius:.25rem;margin-right:.2rem}
+nav{display:flex;gap:1.1rem;margin-left:auto;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;color:var(--mut);font-weight:600}nav a:hover{color:var(--fg)}
+.btn{font:600 1rem "Source Sans 3",sans-serif;border:1.5px solid var(--a);background:var(--a);color:var(--on);border-radius:.6rem;padding:.6rem 1.1rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o{background:transparent;color:var(--fg);border-color:var(--ln)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.hero{display:grid;gap:2.5rem;padding:4rem 0 3rem;align-items:center}
+@media(min-width:56rem){.hero{grid-template-columns:1.1fr .9fr}}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800}
+.hero h1 span{display:block;color:var(--a)}
+.hero p{color:var(--mut);max-width:34rem;font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.pad{background:var(--card);border:1px solid var(--ln);border-radius:.4rem 1.2rem 1.2rem .4rem;padding:1.4rem 1.4rem 1.4rem 3rem;position:relative;
+background-image:repeating-linear-gradient(transparent 0 2.1rem,var(--ln) 2.1rem calc(2.1rem + 1px));background-position:0 1.1rem}
+.pad::before{content:"";position:absolute;left:2.2rem;top:0;bottom:0;width:2px;background:#e5484d55}
+.pad p{margin:0;line-height:2.1rem;color:var(--fg);font-size:1rem}
+.pad .done{text-decoration:line-through;color:var(--mut)}
+.pad b{background:var(--hl);color:#16181f;padding:0 .25rem;border-radius:.2rem}
+.cap{font-size:.85rem;color:var(--mut);margin-top:.6rem}
+section{padding:3.5rem 0}
+section>.w>h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.6rem}
+.lead{color:var(--mut);max-width:38rem;margin:0 0 2rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.f{border-top:3px solid var(--a);padding:1rem 0 0}
+.f h3{font-size:1.2rem;margin-bottom:.35rem}.f p{margin:0;color:var(--mut);font-size:.98rem}
+.band{background:var(--a2)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+ol.steps li{counter-increment:s;padding-left:3rem;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--a);color:var(--on);display:grid;place-items:center;font:700 1rem "Bricolage Grotesque"}
+ol.steps b{display:block;font-family:"Bricolage Grotesque";font-size:1.15rem}
+.plan{background:var(--card);border:1px solid var(--ln);border-radius:1rem;padding:1.4rem}
+.plan.hot{border:2px solid var(--a)}
+.plan h3{font-size:1.4rem}.plan ul{padding-left:1.1rem;color:var(--mut);margin:.8rem 0 0}
+.tag{display:inline-block;background:var(--hl);color:#16181f;font-weight:700;font-size:.8rem;padding:.1rem .5rem;border-radius:.3rem;margin-left:.4rem}
+details{border-bottom:1px solid var(--ln);padding:.9rem 0}
+summary{font-weight:600;cursor:pointer}details p{color:var(--mut);margin:.5rem 0 0}
+footer{border-top:1px solid var(--ln);padding:2rem 0;color:var(--mut);font-size:.95rem}
+dialog{border:1px solid var(--ln);border-radius:1rem;background:var(--card);color:var(--fg);max-width:24rem;padding:1.5rem}
+dialog::backdrop{background:#0008}
+[hidden]{display:none!important}
+.in{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--ln);border-radius:.6rem;padding:.6rem .8rem;margin:.25rem 0 .8rem}
+dialog label{display:block;font-weight:600}
+.chat{background:var(--card);border:1px solid var(--ln);border-radius:1rem;padding:1rem}
+.msgs{max-height:28rem;min-height:8rem;overflow:auto;display:grid;gap:.7rem;margin-bottom:.8rem}
+.m{padding:.6rem .9rem;border-radius:.8rem;max-width:90%;overflow-x:auto}
+.m.u{background:var(--a);color:var(--on);justify-self:end;white-space:pre-wrap}
+.m.a{background:var(--a2);justify-self:start}.m.a p{margin:.3em 0}.m.a pre{background:#0d1117;color:#e6edf3;padding:.7rem;border-radius:.5rem;overflow-x:auto}
+.cb{display:flex;gap:.5rem;flex-wrap:wrap}.cb .in{flex:1;min-width:12rem;margin:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="#home"><i>S</i>TUDYZEN</a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#features">Features</a><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+<button class="btn o" id="th" aria-label="Switch light or dark theme">Theme</button>
+<button class="btn o hg" data-auth="Log in">Log in</button>
+<button class="btn hg" data-auth="Register">Register</button>
+<button class="btn o" id="out" hidden>Log out</button>
+</div></header>
+
+<main id="home">
+<div class="w hero">
+<div>
+<h1>Learn Better.<span>Stay Focused.</span>Grow Smarter.</h1>
+<p>STUDYZEN keeps homework, notes, tests and study time in one place, with an AI teacher that explains ideas in Hindi or English instead of just handing over answers.</p>
+<div class="cta"><button class="btn" id="heroBtn" data-auth="Register">Create student account</button><a class="btn o" href="#features">See what it does</a></div>
+</div>
+<div>
+<div class="pad" aria-label="Illustration of a homework page">
+<p class="done">Maths: finish exercise 4.2</p>
+<p><b>Physics</b> lab report, due Friday</p>
+<p>Revise: Chemical bonding</p>
+<p>Quiz: Algebra, 15 questions</p>
+</div>
+<p class="cap">Illustration of the homework view. It is not real student data.</p>
+</div>
+</div>
+
+<section id="tutor" hidden><div class="w">
+<h2>Your AI study assistant</h2>
+<p class="lead">Ask a study question in Hindi, English or Hinglish. The assistant explains step by step and asks you to try the next step.</p>
+<div class="chat"><div id="msgs" class="msgs" aria-live="polite"></div>
+<div class="cb"><input id="inp" class="in" maxlength="8000" placeholder="Type your question…" aria-label="Your question"><button class="btn" id="send">Ask</button><button class="btn o" id="stop" hidden>Stop</button><button class="btn o" id="newc">New chat</button></div>
+<p id="err" class="cap" role="alert"></p></div></div></section>
+
+<section id="features"><div class="w">
+<h2>Everything a student juggles, in one account</h2>
+<p class="lead">For school students, college students and exam aspirants. Each student gets a private account.</p>
+<div class="grid">
+<div class="f"><h3>AI study assistant <span class="tag">Live</span></h3><p>Ask any academic question, get step-by-step explanations at the level you choose, in Hindi or English.</p></div>
+<div class="f"><h3>Notes generator <span class="tag">Coming soon</span></h3><p>Turn a chapter or topic into short notes, detailed notes or revision sheets. Save them and download as PDF.</p></div>
+<div class="f"><h3>Doubt solver</h3><p>Type a question and get the solution explained step by step, with practice questions. Photo and PDF upload is coming soon.</p></div>
+<div class="f"><h3>Quizzes and tests <span class="tag">Coming soon</span></h3><p>Timed MCQ tests by subject, topic and difficulty, with explanations and weak-topic tracking.</p></div>
+<div class="f"><h3>Homework manager <span class="tag">Coming soon</span></h3><p>Deadlines, priorities, attachments and status: Pending, In Progress, Completed. Plus assignments and projects.</p></div>
+<div class="f"><h3>Planner and focus <span class="tag">Coming soon</span></h3><p>Daily and weekly study plans, Pomodoro timer, streaks and a weekly productivity report.</p></div>
+<div class="f"><h3>Notebook <span class="tag">Coming soon</span></h3><p>Notebooks with pages, subjects, search and attachments, saved automatically.</p></div>
+<div class="f"><h3>Calendar and progress <span class="tag">Coming soon</span></h3><p>Deadlines, exams and study sessions in one calendar, with charts for study time and quiz results.</p></div>
+</div></div></section>
+
+<section class="band" id="how"><div class="w">
+<h2>How it works</h2><p class="lead">Four steps from sign-up to a steady study routine.</p>
+<ol class="steps">
+<li><b>Create your account</b>Verify your email and pick your class or course and subjects.</li>
+<li><b>Add your work</b>Enter homework, projects and exam dates.</li>
+<li><b>Study with help</b>Ask the AI, generate notes and take practice tests.</li>
+<li><b>Track progress</b>See what you finished and which topics need more revision.</li>
+</ol></div></section>
+
+<section id="about"><div class="w">
+<h2>About STUDYZEN</h2>
+<p class="lead">STUDYZEN is an AI education and student productivity product by APONIDO Technologies. The AI is built to teach: it explains the idea and asks you to try the next step, so you understand the topic and don't just copy the answer.</p>
+</div></section>
+
+<section class="band" id="pricing"><div class="w">
+<h2>Plans</h2><p class="lead">Three plans. Prices are not set yet and will be published here before launch. A paid plan turns on only after the payment is verified.</p>
+<div class="grid">
+<div class="plan"><h3>Free</h3><ul><li>Basic AI study help with usage limits</li><li>Limited notes generation</li><li>Basic homework manager</li><li>Basic quizzes</li><li>Personal notebook</li></ul></div>
+<div class="plan hot"><h3>Student Pro<span class="tag">Most useful</span></h3><ul><li>Higher AI limits</li><li>Advanced notes and more quizzes</li><li>Advanced study planner</li><li>Progress analytics</li><li>PDF learning tools</li></ul></div>
+<div class="plan"><h3>Premium</h3><ul><li>Highest usage limits</li><li>Advanced exam preparation</li><li>Detailed performance analytics</li><li>Extra productivity features</li></ul></div>
+</div></div></section>
+
+<section id="faq"><div class="w">
+<h2>Questions</h2>
+<details><summary>Who is STUDYZEN for?</summary><p>School students, college students and competitive exam aspirants.</p></details>
+<details><summary>Will the AI just give me answers?</summary><p>It explains step by step and encourages you to work through the idea, so you learn it.</p></details>
+<details><summary>Is my data private?</summary><p>Every student has a separate account with private data, and you can delete your account.</p></details>
+<details><summary>Which languages does it support?</summary><p>Hindi and English.</p></details>
+</div></section>
+
+<section class="band" id="contact"><div class="w">
+<h2>Contact and feedback</h2>
+<p class="lead">Feedback, bug reports and feature requests will be sent from inside your account, and you can track their status there. This opens with student accounts.</p>
+</div></section>
+</main>
+
+<footer><div class="w">STUDYZEN, powered by APONIDO Technologies. Learn Better. Stay Focused. Grow Smarter.</div></footer>
+
+<dialog id="dlg"><h3 id="dt" style="font-size:1.4rem"></h3>
+<p class="cap" style="margin:.4rem 0 1rem">Use your email. Registering sends a verification email.</p>
+<label>Email<input id="em" type="email" autocomplete="email" class="in"></label>
+<label>Password (6+ characters)<input id="pw" type="password" autocomplete="current-password" class="in"></label>
+<p id="note" role="alert" class="cap"></p>
+<div class="cta"><button class="btn" id="go"></button><button class="btn o" id="sw"></button><button class="btn o" id="rs">Forgot password</button><button class="btn o" onclick="dlg.close()">Close</button></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+const SB="https://zunorvdljopydtpmxdyc.supabase.co",KEY="sb_publishable_C_y_JZa2JfL8IAvB4rFNWA_1umzQlr3"; // public key; RLS protects data
+const sb=supabase.createClient(SB,KEY),$=id=>document.getElementById(id),dlg=$("dlg"),root=document.documentElement;
+let mode="login",logged=false,cid=null,msgs=[],busy=false,ctrl=null;
+try{const t=localStorage.getItem("sz-theme");if(t)root.dataset.theme=t}catch(e){}
+$("th").onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches,n=dark?"light":"dark";root.dataset.theme=n;try{localStorage.setItem("sz-theme",n)}catch(e){}};
+
+function setMode(m){mode=m;$("dt").textContent=m==="signup"?"Register":"Log in";$("go").textContent=m==="signup"?"Register":"Log in";$("sw").textContent=m==="signup"?"I have an account":"Create account";$("note").textContent=""}
+document.querySelectorAll("[data-auth]").forEach(b=>b.onclick=()=>{if(logged)return $("tutor").scrollIntoView();setMode(b.dataset.auth==="Register"?"signup":"login");dlg.showModal()});
+$("sw").onclick=()=>setMode(mode==="signup"?"login":"signup");
+$("go").onclick=async()=>{
+ const email=$("em").value.trim(),password=$("pw").value;$("note").textContent="";
+ if(!email||password.length<6)return $("note").textContent="Enter your email and a password of at least 6 characters.";
+ const r=mode==="signup"?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
+ if(r.error)$("note").textContent=r.error.message;
+ else if(mode==="signup"&&!r.data.session)$("note").textContent="Check your email and click the verification link, then log in.";
+};
+$("rs").onclick=async()=>{const e=$("em").value.trim();if(!e)return $("note").textContent="Type your email first.";const r=await sb.auth.resetPasswordForEmail(e);$("note").textContent=r.error?r.error.message:"Password reset email sent."};
+$("out").onclick=()=>sb.auth.signOut();
+
+function ui(s,ev){
+ logged=!!s;$("tutor").hidden=!logged;$("out").hidden=!logged;
+ document.querySelectorAll(".hg").forEach(b=>b.hidden=logged);
+ $("heroBtn").textContent=logged?"Open AI assistant":"Create student account";
+ if(!logged){cid=null;msgs=[];draw()}
+ else if(ev==="SIGNED_IN"&&dlg.open){dlg.close();$("tutor").scrollIntoView()}
+}
+sb.auth.onAuthStateChange((ev,s)=>ui(s,ev));
+sb.auth.getSession().then(r=>ui(r.data.session,"INIT"));
+
+function draw(){
+ const box=$("msgs");box.innerHTML="";
+ if(!msgs.length){const p=document.createElement("p");p.className="cap";p.textContent="Try: “Photosynthesis kya hota hai?” or “Explain Newton’s second law with an example.”";box.appendChild(p)}
+ msgs.forEach(m=>{const d=document.createElement("div");d.className="m "+(m.role==="user"?"u":"a");
+  if(m.role==="user")d.textContent=m.content;else d.innerHTML=DOMPurify.sanitize(marked.parse(m.content||"…"));box.appendChild(d)});
+ box.scrollTop=box.scrollHeight;
+}
+function busyUI(v){busy=v;$("send").hidden=v;$("stop").hidden=!v;$("inp").disabled=v}
+async function ask(){
+ const q=$("inp").value.trim();if(!q||busy)return;$("inp").value="";$("err").textContent="";
+ msgs.push({role:"user",content:q},{role:"assistant",content:""});draw();busyUI(true);ctrl=new AbortController();
+ try{
+  const s=(await sb.auth.getSession()).data.session;
+  const res=await fetch(SB+"/functions/v1/chat",{method:"POST",signal:ctrl.signal,headers:{"content-type":"application/json",authorization:"Bearer "+s.access_token,apikey:KEY},
+   body:JSON.stringify({app:"studyzen",conversation_id:cid,content:q})});
+  if(!res.ok){let j={};try{j=await res.json()}catch(e){}throw new Error(j.error||"Request failed ("+res.status+")")}
+  const rd=res.body.getReader(),dec=new TextDecoder();let buf="";
+  for(;;){const x=await rd.read();if(x.done)break;buf+=dec.decode(x.value,{stream:true});const ls=buf.split("\n");buf=ls.pop();
+   for(const l of ls){if(!l.startsWith("data: "))continue;const e=JSON.parse(l.slice(6));
+    if(e.type==="meta")cid=e.conversation_id;
+    else if(e.type==="delta"){msgs[msgs.length-1].content+=e.text;draw()}
+    else if(e.type==="error")throw new Error(e.message)}}
+ }catch(e){if(e.name!=="AbortError")$("err").textContent=e instanceof TypeError?"Network error. Check your connection and try again.":e.message}
+ finally{const l=msgs[msgs.length-1];if(l&&l.role==="assistant"&&!l.content)msgs.pop();busyUI(false);draw()}
+}
+$("send").onclick=ask;$("inp").onkeydown=e=>{if(e.key==="Enter")ask()};
+$("stop").onclick=()=>ctrl&&ctrl.abort();
+$("newc").onclick=()=>{if(ctrl)ctrl.abort();cid=null;msgs=[];$("err").textContent="";draw()};
+</script>
+</body>
+</html>
