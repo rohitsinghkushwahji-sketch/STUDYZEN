@@ -162,6 +162,9 @@ section{padding:2.2rem 0}
 .v3d canvas{width:100%!important;height:100%!important}
 @media(min-width:48rem){.stage .vt,.stage .vp,.stage .vf{max-width:62%}}
 .bdg{opacity:.45}.bdg.on{opacity:1;background:var(--hl);color:#16181f}
+.cal.wk button{min-height:6.5rem;text-align:left;vertical-align:top;font-size:1rem}
+.cal.wk .dot{font-size:.68rem;word-break:break-word;margin-top:.2rem}
+.chip a{color:inherit}
 </style>
 </head>
 <body>
@@ -232,14 +235,14 @@ section{padding:2.2rem 0}
 <p id="err" class="cap" role="alert"></p></div></div>
 
 <div class="pn" id="p-vid" hidden>
-<div class="cd"><h3>AI video lessons</h3>
+<div class="cd"><h3>Video lessons</h3>
 <div class="row"><input id="vTopic" class="in" maxlength="200" placeholder="Any concept, e.g. How photosynthesis works" aria-label="Concept" style="flex:2 1 16rem">
 <select id="vLvl" class="in" aria-label="Level"><option>School</option><option>College</option><option>Competitive exam</option></select>
 <select id="vLang" class="in" aria-label="Language"><option>English</option><option>Hindi</option><option>Hinglish</option></select>
 <select id="vN" class="in" aria-label="Length"><option value="4">Short (4 scenes)</option><option value="6" selected>Medium (6 scenes)</option><option value="8">Long (8 scenes)</option></select>
-<button class="btn" id="vGo">Create video</button></div>
+<button class="btn" id="vGo">Create animated lesson</button><button class="btn o" id="vYt">Watch real videos</button></div>
 <p id="vErr" class="cap" role="alert"></p>
-<p class="cap">An animated explainer with voice-over, made on your device from an AI-written script. It is not a camera-style video file.</p>
+<p class="cap">Animated lesson: AI writes the script, and your device plays it with 3D models, captions and voice-over. For recorded videos by real teachers, press "Watch real videos" to search YouTube.</p>
 <div id="vWrap" hidden><div class="stage" id="vStage"></div>
 <div class="vbar"><i id="vBar"></i></div>
 <div class="row vctl"><button class="btn o" id="vPrev" aria-label="Previous scene">Prev</button><button class="btn" id="vPlay">Play</button><button class="btn o" id="vNext" aria-label="Next scene">Next</button><button class="btn o" id="vMute" aria-pressed="false">Voice on</button><button class="btn o" id="vFs">Full screen</button><button class="btn o" id="vSave">Save</button></div>
@@ -266,7 +269,7 @@ section{padding:2.2rem 0}
 <select id="dLang" class="in" aria-label="Language"><option>English</option><option>Hindi</option><option>Hinglish</option></select>
 <button class="btn" id="dGo">Solve step by step</button></div>
 <p id="dErr" class="cap" role="alert"></p><div id="dOut" class="m a out"></div>
-<p class="cap">Works best with clear printed text. Diagrams in the photo are not read, and handwriting may need fixing before you press Solve. PDF text is read in your browser.</p></div></div>
+<p class="cap">AI vision reads the photo when it is set up; otherwise a basic text reader is used. Always check the text before you press Solve. PDF text is read in your browser.</p></div></div>
 
 <div class="pn" id="p-quiz" hidden>
 <div class="cd"><h3>Quizzes and tests</h3>
@@ -285,7 +288,7 @@ section{padding:2.2rem 0}
 <input id="hDue" type="date" class="in" aria-label="Due date"><select id="hPri" class="in" aria-label="Priority"><option>High</option><option selected>Medium</option><option>Low</option></select></div>
 <div class="row"><input id="hNote" class="in" maxlength="300" placeholder="Notes or link (optional)" aria-label="Notes"><button class="btn" id="hAdd">Add</button></div></div>
 <div class="row"><label for="hFil" class="cap">Show</label><select id="hFil" class="in sm"><option>All</option><option>Pending</option><option>In Progress</option><option>Completed</option></select></div>
-<div id="hList"></div></div>
+<p id="hMsg" class="cap" role="status"></p><div id="hList"></div></div>
 
 <div class="pn" id="p-plan" hidden><div class="two">
 <div class="cd"><h3>Study planner</h3>
@@ -309,7 +312,7 @@ section{padding:2.2rem 0}
 
 <div class="pn" id="p-cal" hidden><div class="two">
 <div class="cd"><h3>Calendar</h3>
-<div class="row"><button class="btn o sm" id="calP" aria-label="Previous month">Prev</button><b id="calL" style="flex:1;text-align:center"></b><button class="btn o sm" id="calN" aria-label="Next month">Next</button></div>
+<div class="row"><button class="btn o sm" id="calP" aria-label="Previous month">Prev</button><b id="calL" style="flex:1;text-align:center"></b><button class="btn o sm" id="calN" aria-label="Next">Next</button><button class="btn o sm" id="calV">Week view</button></div>
 <div class="cal" id="calG"></div></div>
 <div class="cd"><div id="calD"></div>
 <div class="row" style="margin-top:.8rem"><input id="eTitle" class="in" maxlength="100" placeholder="Add exam or session" aria-label="Event title"><input id="eDate" type="date" class="in" aria-label="Event date"><select id="eType" class="in" aria-label="Type"><option>Exam</option><option>Study session</option><option>Other</option></select><button class="btn" id="eAdd">Add</button></div></div></div>
@@ -322,7 +325,7 @@ section{padding:2.2rem 0}
 <p class="lead">For school students, college students and exam aspirants. Each student gets a private account.</p>
 <div class="grid">
 <div class="f"><h3>AI study assistant <span class="tag">Live</span></h3><p>Ask any academic question, get step-by-step explanations at the level you choose, in Hindi or English.</p></div>
-<div class="f"><h3>AI video lessons <span class="tag">New</span></h3><p>Type any concept and get an animated explainer with 3D models and voice-over in Hindi, English or Hinglish. Save it and replay anytime.</p></div>
+<div class="f"><h3>Animated video lessons <span class="tag">New</span></h3><p>Type any concept and get an animated explainer with 3D models and voice-over in Hindi, English or Hinglish. Save it and replay anytime.</p></div>
 <div class="f"><h3>Notes generator <span class="tag">Live</span></h3><p>Turn a chapter or topic into short notes, detailed notes or revision sheets. Save them and download as PDF.</p></div>
 <div class="f"><h3>Doubt solver <span class="tag">Live</span></h3><p>Type a question or upload a photo of it and get the solution explained step by step, with practice questions. PDF text is read in your browser.</p></div>
 <div class="f"><h3>Quizzes and tests <span class="tag">Live</span></h3><p>Timed MCQ tests by subject, topic and difficulty, with explanations and weak-topic tracking.</p></div>
@@ -465,7 +468,7 @@ window.szInit=s=>{if(s&&uid!==s.user.id){uid=s.user.id;load();showTab("dash");pu
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&pt){clearTimeout(pt);doPush()}});
 addEventListener("online",()=>{if(uid)pull()});
 
-const TABS=[["dash","Dashboard"],["exam","Exams"],["rev","Revision"],["goal","Profile & goals"],["ai","AI assistant"],["vid","AI video"],["notes","Notes"],["doubt","Doubt solver"],["quiz","Quizzes & tests"],["hw","Homework"],["plan","Planner & focus"],["nb","Notebook"],["cal","Calendar & progress"]];
+const TABS=[["dash","Dashboard"],["exam","Exams"],["rev","Revision"],["goal","Profile & goals"],["ai","AI assistant"],["vid","Video lessons"],["notes","Notes"],["doubt","Doubt solver"],["quiz","Quizzes & tests"],["hw","Homework"],["plan","Planner & focus"],["nb","Notebook"],["cal","Calendar & progress"]];
 TABS.forEach(([id,l])=>$("tabs").append(el("button",{class:"t",role:"tab",id:"t-"+id,onclick:()=>showTab(id)},l)));
 function showTab(id){tab=id;if(id!=="vid"){stopV();stop3d()}TABS.forEach(([i])=>{$("p-"+i).hidden=i!==id;$("t-"+i).classList.toggle("on",i===id);$("t-"+i).setAttribute("aria-selected",i===id)});
  if(!uid)return;({goal:rGoal,dash:rDash,exam:rExam,rev:rRev,vid:rVids,notes:rNotes,quiz:rQuizHist,hw:rHw,plan:()=>{rPlan();fdraw();fstats()},nb:rNb,cal:rCal}[id]||(()=>{}))()}
@@ -532,8 +535,8 @@ function rHw(){const b=$("hList"),f=$("hFil").value,today=ymd(new Date()),po={Hi
  const L=D.hw.filter(h=>f==="All"||h.st===f).sort((a,c)=>(a.due||"9")<(c.due||"9")?-1:(a.due||"9")>(c.due||"9")?1:po[a.pri]-po[c.pri]);
  if(!L.length)b.append(el("p",{class:"cap"},"Nothing here yet."));
  L.forEach(h=>{const od=h.due&&h.due<today&&h.st!=="Completed",sel=el("select",{class:"in sm","aria-label":"Status of "+h.t,onchange:()=>{h.st=sel.value;h.done=h.st==="Completed"?ymd(new Date()):"";save();rHw()}},...opts(["Pending","In Progress","Completed"],h.st));
-  b.append(el("div",{class:"it"+(od?" od":"")},el("b",{},h.t),el("span",{class:"cap"},[h.sub,h.due?"Due "+h.due+(od?" (overdue)":""):"",h.pri+" priority"].filter(Boolean).join(" · ")),sel,
-   el("button",{class:"btn o sm",onclick:()=>{D.hw=D.hw.filter(x=>x!==h);save();rHw()}},"Delete"),h.note?el("p",{class:"cap"},h.note):null))})}
+  b.append(el("div",{class:"it"+(od?" od":""),"data-id":h.id},el("b",{},h.t),el("span",{class:"cap"},[h.sub,h.due?"Due "+h.due+(od?" (overdue)":""):"",h.pri+" priority"].filter(Boolean).join(" · ")),sel,
+   el("button",{class:"btn o sm",onclick:()=>{hwClean(h);D.hw=D.hw.filter(x=>x!==h);save();rHw()}},"Delete"),h.note?el("p",{class:"cap"},h.note):null))})}
 
 /* Planner */
 let wk=0;$("pDate").value=ymd(new Date());
@@ -845,9 +848,9 @@ function rHw(){const b=$("hList"),f=$("hFil").value,today=tdy(),po={High:0,Mediu
  L.forEach(h=>{const od=h.due&&h.due<today&&h.st!=="Completed",sel=el("select",{class:"in sm","aria-label":"Status of "+h.t,onchange:()=>{h.st=sel.value;h.done=h.st==="Completed"?tdy():"";save();rHw()}},...opts(["Pending","In Progress","Completed"],h.st)),
   out=el("div",{class:"m a out",style:"flex-basis:100%"}),err=el("p",{class:"cap",role:"alert",style:"flex-basis:100%"}),help=el("button",{class:"btn o sm"},"AI help");
   help.onclick=()=>gen(help,err,out,`Help a student with this homework without just giving the final answer: give hints, the first steps, and a way to check the result. Homework: ${h.t}${h.sub?" ("+h.sub+")":""}${h.note?". Notes: "+h.note:""}`);
-  b.append(el("div",{class:"it"+(od?" od":"")},el("b",{},h.t),el("span",{class:"cap"},[h.sub,h.due?"Due "+h.due+(od?" (overdue)":""):"",h.pri+" priority"].filter(Boolean).join(" · ")),sel,help,
+  b.append(el("div",{class:"it"+(od?" od":""),"data-id":h.id},el("b",{},h.t),el("span",{class:"cap"},[h.sub,h.due?"Due "+h.due+(od?" (overdue)":""):"",h.pri+" priority"].filter(Boolean).join(" · ")),sel,help,
    el("button",{class:"btn o sm",onclick:()=>{hEd=h;$("hTitle").value=h.t;$("hSub").value=h.sub||"";$("hDue").value=h.due||"";$("hPri").value=h.pri;$("hNote").value=h.note||"";$("hAdd").textContent="Save changes";$("hTitle").focus()}},"Edit"),
-   el("button",{class:"btn o sm",onclick:()=>{if(hEd===h){hEd=null;$("hAdd").textContent="Add"}D.hw=D.hw.filter(x=>x!==h);save();rHw()}},"Delete"),h.note?el("p",{class:"cap"},h.note):null,err,out))})}
+   el("button",{class:"btn o sm",onclick:()=>{if(hEd===h){hEd=null;$("hAdd").textContent="Add"}hwClean(h);D.hw=D.hw.filter(x=>x!==h);save();rHw()}},"Delete"),h.note?el("p",{class:"cap"},h.note):null,err,out))})}
 
 /* Doubt solver: follow-up conversation + PDF analysis */
 let DH=[],DOC=null;
@@ -890,6 +893,60 @@ async function mount3d(st,shape,i,tok){stop3d();if(matchMedia("(prefers-reduced-
   const loop=()=>{if(!box.isConnected||T3.r!==r)return;const t=(performance.now()-t0)/1000;g.rotation.y=t*.8;mv.forEach(f=>f(t));r.render(sc,cam);T3.raf=requestAnimationFrame(loop)};loop()}
  catch(e){}}
 
+/* ===== PHASE 5: week view, homework attachments (Supabase Storage), AI vision for photos ===== */
+let cw=false;
+const wkKeys=k=>{const mk=addDays(k,-((new Date(k+"T12:00").getDay()+6)%7));return[...Array(7)].map((_,i)=>addDays(mk,i))};
+$("calV").onclick=()=>{cw=!cw;rCal()};
+$("calP").onclick=()=>{if(cw){cs=addDays(cs,-7);cm=new Date(cs+"T12:00");cm.setDate(1)}else cm.setMonth(cm.getMonth()-1);rCal()};
+$("calN").onclick=()=>{if(cw){cs=addDays(cs,7);cm=new Date(cs+"T12:00");cm.setDate(1)}else cm.setMonth(cm.getMonth()+1);rCal()};
+function rCal(){const g=$("calG"),tk=tdy();g.innerHTML="";g.className="cal"+(cw?" wk":"");$("calV").textContent=cw?"Month view":"Week view";let keys,pad=0;
+ if(cw){keys=wkKeys(cs);$("calL").textContent="Week of "+new Date(keys[0]+"T12:00").toDateString().slice(4)}
+ else{const y=cm.getFullYear(),m=cm.getMonth();$("calL").textContent=cm.toLocaleString("en",{month:"long",year:"numeric"});pad=(new Date(y,m,1).getDay()+6)%7;keys=[...Array(new Date(y,m+1,0).getDate())].map((_,i)=>ymd(new Date(y,m,i+1)))}
+ ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(d=>g.append(el("b",{},d)));for(let i=0;i<pad;i++)g.append(el("span"));
+ keys.forEach(k=>{const it=dayItems(k),c=it.length;
+  g.append(el("button",{class:(k===tk?"today ":"")+(k===cs?"sel":""),"aria-label":k+(c?", "+c+" items":""),onclick:()=>{cs=k;$("eDate").value=k;rCal()}},String(+k.slice(8)),
+   c?el("span",{class:"dot"},cw?it.slice(0,2).map(x=>x.t.slice(0,16)).join(", ")+(c>2?" +"+(c-2):""):c+" ●"):null))});
+ const L=$("calD"),it=dayItems(cs);L.innerHTML="";L.append(el("h3",{},new Date(cs+"T12:00").toDateString()));
+ if(!it.length)L.append(el("p",{class:"cap"},"Nothing planned."));
+ it.forEach(x=>L.append(el("div",{class:"it"},el("b",{},x.t),el("span",{class:"cap"},x.k),x.ev?el("button",{class:"btn o sm",onclick:()=>{D.ev=D.ev.filter(e=>e!==x.ev);save();rCal()}},"Delete"):null)));
+ rPro()}
+
+/* Homework attachments: private Storage bucket "hw-files", one folder per user */
+const hwBucket=()=>sb.storage.from("hw-files"),hwMsg=t=>{$("hMsg").textContent=t};
+async function hwUp(h,f){if(f.size>10e6)return hwMsg("That file is too big. Use a file under 10 MB.");if((h.files||[]).length>=5)return hwMsg("You can attach up to 5 files to one homework item.");
+ hwMsg("Uploading "+f.name+"…");const path=uid+"/"+h.id+"/"+Date.now()+"-"+f.name.replace(/[^\w.\-]+/g,"_").slice(-60);
+ try{const r=await hwBucket().upload(path,f,{contentType:f.type||"application/octet-stream"});if(r.error)throw r.error;
+  (h.files=h.files||[]).push({name:f.name.slice(0,80),path,size:f.size});save();hwMsg("Attached.");rHw()}
+ catch(e){hwMsg(/bucket/i.test(e&&e.message||"")?"File storage is not set up yet. The site owner needs to create the hw-files bucket.":"Could not upload: "+((e&&e.message)||"network error"))}}
+async function hwOpen(f){const w=window.open("","_blank");try{const r=await hwBucket().createSignedUrl(f.path,300);if(r.error)throw r.error;if(w){w.opener=null;w.location=r.data.signedUrl}else location.href=r.data.signedUrl}catch(e){if(w)w.close();hwMsg("Could not open the file.")}}
+async function hwDel(h,f){try{await hwBucket().remove([f.path])}catch(e){}h.files=h.files.filter(x=>x!==f);save();rHw()}
+function hwClean(h){if(h.files&&h.files.length){try{hwBucket().remove(h.files.map(f=>f.path))}catch(e){}}}
+function decoHw(){document.querySelectorAll("#hList .it[data-id]").forEach(it=>{const h=D.hw.find(x=>String(x.id)===it.dataset.id);if(!h)return;
+ const inp=el("input",{type:"file",class:"vh0",id:"hf"+h.id,accept:"image/*,application/pdf,.doc,.docx,.txt"});inp.onchange=()=>{const f=inp.files[0];inp.value="";if(f)hwUp(h,f)};
+ it.append(inp,el("label",{class:"btn o sm",for:"hf"+h.id},"Attach file"),...(h.files||[]).map(f=>el("span",{class:"chip"},el("a",{href:"#",onclick:e=>{e.preventDefault();hwOpen(f)}},f.name),el("button",{"aria-label":"Remove "+f.name,onclick:()=>hwDel(h,f)},"×"))))})}
+const _rHw=rHw;rHw=function(){_rHw();decoHw()};
+
+/* Photo of a question: AI vision first (Edge Function solve-image), browser OCR as fallback */
+async function visionRead(blob,m){m.textContent="Reading the photo with AI…";const s=(await sb.auth.getSession()).data.session;if(!s)return"";
+ const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(blob)});
+ const res=await fetch(SB+"/functions/v1/solve-image",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+s.access_token,apikey:KEY},
+  body:JSON.stringify({image:b64,prompt:"Transcribe the question or questions in this photo exactly as written, including numbers, symbols and answer options. Write maths in plain text. If there is a diagram or graph, describe it briefly in [square brackets]. Do not solve anything. Output only the transcription."})});
+ if(!res.ok)return"";const j=await res.json();return String(j.text||"").trim()}
+async function readImg(f){if(!f||ocrBusy)return;const m=$("dOcrMsg");
+ if(!f.type.startsWith("image/"))return m.textContent="Please choose an image file (JPG or PNG).";
+ if(f.size>15e6)return m.textContent="That image is too big. Use a photo under 15 MB.";
+ ocrBusy=true;$("dErr").textContent="";m.textContent="Preparing image…";
+ try{const blob=await shrink(f);if(thumbUrl)URL.revokeObjectURL(thumbUrl);thumbUrl=URL.createObjectURL(blob);$("dThumb").src=thumbUrl;$("dThumb").hidden=false;
+  let t="";try{t=await visionRead(blob,m)}catch(e){t=""}
+  if(t.length>=5){$("dQ").value=t;dImg=true;m.textContent="Read by AI vision. Check the text, fix any mistakes, then press Solve."}
+  else{await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");
+   const r=await Tesseract.recognize(blob,$("dOcr").value,{logger:x=>{m.textContent=x.status==="recognizing text"?"Reading text… "+Math.round(x.progress*100)+"%":"Loading the text reader… (first time takes a moment)"}});
+   const o=(r.data.text||"").trim();
+   if(o.length<5)m.textContent="Could not find clear text. Retake the photo closer and in good light, or type the question.";
+   else{$("dQ").value=o;dImg=true;m.textContent="Check the text below, fix any mistakes, then press Solve."}}}
+ catch(e){m.textContent=eMsg(e)}finally{ocrBusy=false}}
+
+$("vYt").onclick=()=>{const t=$("vTopic").value.trim();if(!t)return $("vErr").textContent="Type a concept first.";$("vErr").textContent="";window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(t+($("vLang").value==="Hindi"?" in Hindi":"")+" explained"),"_blank","noopener")};
 fdraw();
 sb.auth.getSession().then(r=>window.szInit(r.data.session));
 </script>
